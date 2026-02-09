@@ -1,4 +1,3 @@
-import GRDBSQLite
 import SQLCipher
 import XCTest
 @testable import GRDB

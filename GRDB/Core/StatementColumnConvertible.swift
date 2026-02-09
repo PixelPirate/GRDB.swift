@@ -1,4 +1,3 @@
-import GRDBSQLite
 import SQLCipher
 
 /// A type that can decode itself from the low-level C interface to

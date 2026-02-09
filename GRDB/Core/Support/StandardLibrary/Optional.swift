@@ -1,4 +1,3 @@
-import GRDBSQLite
 import SQLCipher
 
 extension Optional: StatementBinding where Wrapped: StatementBinding {

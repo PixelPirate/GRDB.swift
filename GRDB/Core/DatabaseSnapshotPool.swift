@@ -1,5 +1,4 @@
 #if SQLITE_ENABLE_SNAPSHOT || (!GRDBCUSTOMSQLITE && !GRDBCIPHER)
-import GRDBSQLite
 import SQLCipher
 
 /// A database connection that allows concurrent accesses to an unchanging

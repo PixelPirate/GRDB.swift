@@ -1,4 +1,3 @@
-import GRDBSQLite
 import SQLCipher
 
 /// A custom SQL function or aggregate.

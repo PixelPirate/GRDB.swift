@@ -1,4 +1,3 @@
-import GRDBSQLite
 import SQLCipher
 
 #if canImport(string_h)

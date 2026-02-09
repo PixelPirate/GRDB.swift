@@ -1,5 +1,4 @@
 #if SQLITE_ENABLE_FTS5
-import GRDBSQLite
 import SQLCipher
 
 /// A type that implements a custom tokenizer for the ``FTS5`` full-text engine.

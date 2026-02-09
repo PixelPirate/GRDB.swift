@@ -1,4 +1,3 @@
-import GRDBSQLite
 import SQLCipher
 
 /// A key that is used to decode a value in a row

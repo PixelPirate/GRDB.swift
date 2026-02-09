@@ -1,5 +1,4 @@
 #if SQLITE_ENABLE_SNAPSHOT || (!GRDBCUSTOMSQLITE && !GRDBCIPHER)
-import GRDBSQLite
 import SQLCipher
 
 /// An instance of WALSnapshot records the state of a WAL mode database for some

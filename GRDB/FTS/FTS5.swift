@@ -1,5 +1,4 @@
 #if SQLITE_ENABLE_FTS5
-import GRDBSQLite
 import SQLCipher
 import Foundation
 

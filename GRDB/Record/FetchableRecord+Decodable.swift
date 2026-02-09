@@ -1,5 +1,4 @@
 // Import C SQLite functions
-import GRDBSQLite
 import SQLCipher
 
 import Foundation
