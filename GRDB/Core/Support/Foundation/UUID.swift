@@ -56,16 +56,12 @@ extension UUID: DatabaseValueConvertible {
     public static func fromDatabaseValue(_ dbValue: DatabaseValue) -> UUID? {
         switch dbValue.storage {
         case .blob(let data) where data.count == 16:
-            let id = data.withUnsafeBytes {
+            return data.withUnsafeBytes {
                 UUID(uuid: $0.bindMemory(to: uuid_t.self).first!)
             }
-            print("### UUID fromDatabaseValue: DB Blob Value is:", id)
-            return id
         case .string(let string):
-            print("### UUID fromDatabaseValue: DB String Value is:", string)
             return UUID(uuidString: string)
         default:
-            print("### UUID fromDatabaseValue: DB Value is not a blob or string!")
             return nil
         }
     }
@@ -78,9 +74,7 @@ extension UUID: StatementColumnConvertible {
         switch sqlite3_column_type(sqliteStatement, index) {
         case SQLITE_TEXT:
             let string = String(cString: sqlite3_column_text(sqliteStatement, index)!)
-            print("### UUID StatementColumnConvertible: Column string:", string)
             guard let uuid = UUID(uuidString: string) else {
-                print("### UUID StatementColumnConvertible: Column string is not a UUID!")
                 return nil
             }
             self.init(uuid: uuid.uuid)
@@ -88,12 +82,10 @@ extension UUID: StatementColumnConvertible {
             guard sqlite3_column_bytes(sqliteStatement, index) == 16,
                   let blob = sqlite3_column_blob(sqliteStatement, index) else
             {
-                print("### UUID StatementColumnConvertible: Column blob is not a UUID!")
                 return nil
             }
             self.init(uuid: blob.assumingMemoryBound(to: uuid_t.self).pointee)
         default:
-            print("### UUID StatementColumnConvertible: Unknown column type! \(sqlite3_column_type(sqliteStatement, index))")
             return nil
         }
     }
